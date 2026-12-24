@@ -1,13 +1,9 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import fs from "node:fs";
 
-const inputDirectory = process.env.MAKEFUN_INPUT_DIR || "/input";
-const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const fileName = readdirSync(inputDirectory)[0];
-const text = readFileSync(inputDirectory + "/" + fileName, "utf8");
-const lines = text.split("\n");
-const reversedLines = lines.map((line) => [...line].reverse().join(""));
-let result = reversedLines.join("\n");
-if (text && !text.endsWith("\n")) {
-  result += "\n";
-}
-writeFileSync(outputDirectory + "/" + fileName.replace(".in", ".out"), result);
+const input = process.env.MAKEFUN_INPUT_DIR || "/input";
+const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const name = fs.readdirSync(input)[0];
+const text = fs.readFileSync(input + "/" + name, "utf8");
+let result = text.split("\n").map((line) => [...line].reverse().join("")).join("\n");
+if (text && !text.endsWith("\n")) result += "\n";
+fs.writeFileSync(output + "/" + name.slice(0, -3) + ".out", result);
